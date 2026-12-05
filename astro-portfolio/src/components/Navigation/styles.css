@@ -112,8 +112,8 @@ a:hover {
 
 /* ========== Accessibility: Reduced Motion ========== */
 @media (prefers-reduced-motion: reduce) {
-  nav ul,
-  nav ul li {
+  #main-nav,
+  #main-nav li {
     transition: none !important;
   }
 }
@@ -129,14 +129,14 @@ a:hover {
   }
 
   /* Prevent flicker during viewport switch */
-  .js nav ul {
+  .js #main-nav {
     display: none;
     opacity: 0;
     transform: translateY(-2rem);
     pointer-events: none;
   }
 
-  .js nav ul.open {
+  .js #main-nav.open {
     display: flex;
     opacity: 1;
     transform: translateY(0);
@@ -146,7 +146,7 @@ a:hover {
       transform 0.4s ease;
   }
 
-  .js nav ul.closing {
+  .js #main-nav.closing {
     display: flex;
     opacity: 0;
     transform: translateY(-2rem);
@@ -156,7 +156,7 @@ a:hover {
       transform 0.3s ease;
   }
 
-  nav ul {
+  #main-nav {
     flex-direction: column;
     position: absolute;
     top: 5rem;
@@ -180,7 +180,7 @@ a:hover {
   }
 
   /* Hide items only when JS can reveal them; without JS the menu stays usable */
-  .js nav ul li {
+  .js #main-nav li {
     opacity: 0;
     transform: translateY(-5px);
     transition:
@@ -188,34 +188,34 @@ a:hover {
       transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  nav ul.open li {
+  #main-nav.open li {
     opacity: 1;
     transform: translateY(0);
   }
 
-  nav ul.open li:nth-child(1) {
+  #main-nav.open li:nth-child(1) {
     transition-delay: 0.1s;
   }
 
-  nav ul.open li:nth-child(2) {
+  #main-nav.open li:nth-child(2) {
     transition-delay: 0.15s;
   }
 
-  nav ul.open li:nth-child(3) {
+  #main-nav.open li:nth-child(3) {
     transition-delay: 0.2s;
   }
 
-  nav ul.open li:nth-child(4) {
+  #main-nav.open li:nth-child(4) {
     transition-delay: 0.25s;
   }
 
-  nav ul.open li:nth-child(5) {
+  #main-nav.open li:nth-child(5) {
     transition-delay: 0.3s;
   }
 }
 
 /* ========== Dark Mode Styles ========== */
-html.dark nav ul {
+html.dark #main-nav {
   background-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0.85),
