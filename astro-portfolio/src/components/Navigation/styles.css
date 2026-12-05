@@ -75,16 +75,22 @@ a:hover {
 }
 
 .nav-toggle {
+  --toggle-size: 3rem;
+  --toggle-pad: 0.5rem;
+  --toggle-border: 1px;
+  /* space-around puts the bar centres content-height / 3 apart, so moving the
+     outer bars this far lands them on the middle one and centres the X. */
+  --bar-shift: calc(
+    (var(--toggle-size) - 2 * var(--toggle-pad) - 2 * var(--toggle-border)) / 3
+  );
   display: none;
   flex-direction: column;
   justify-content: space-around;
-  width: 3rem;
-  /* slightly wider */
-  height: 3rem;
-  /* slightly taller */
+  width: var(--toggle-size);
+  height: var(--toggle-size);
   background: none;
-  border: 1px solid white;
-  padding: 0.5rem;
+  border: var(--toggle-border) solid white;
+  padding: var(--toggle-pad);
   border-radius: 0.5rem;
   cursor: pointer;
   transition: border-color 0.2s ease-in-out;
@@ -99,7 +105,7 @@ a:hover {
 }
 
 .nav-toggle.open .bar:nth-child(1) {
-  transform: translateY(4px) rotate(45deg);
+  transform: translateY(var(--bar-shift)) rotate(45deg);
 }
 
 .nav-toggle.open .bar:nth-child(2) {
@@ -107,7 +113,7 @@ a:hover {
 }
 
 .nav-toggle.open .bar:nth-child(3) {
-  transform: translateY(-16px) rotate(-45deg);
+  transform: translateY(calc(-1 * var(--bar-shift))) rotate(-45deg);
 }
 
 /* ========== Accessibility: Reduced Motion ========== */
