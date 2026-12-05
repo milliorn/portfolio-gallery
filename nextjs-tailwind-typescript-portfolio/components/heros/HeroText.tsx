@@ -1,3 +1,5 @@
+import type { JSX } from "react";
+
 // text found in hero component
 export default function HeroText(): JSX.Element {
   return (

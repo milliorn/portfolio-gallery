@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { HeroCoontainer } from "./HeroCoontainer";
 
 // hero component

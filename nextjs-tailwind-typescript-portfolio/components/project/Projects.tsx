@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import ProjectItem from "./ProjectItem";
 
 import currentWeatherImg from "../../public/assets/projects/current-weather.png";

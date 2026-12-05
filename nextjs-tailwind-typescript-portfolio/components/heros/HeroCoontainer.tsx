@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import HeroLinks from "./HeroLinks";
 import HeroText from "./HeroText";
 

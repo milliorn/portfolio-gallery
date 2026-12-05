@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import ContactImage from "./ContactImage";
 import ContactText from "./ContactText";
 

@@ -1,3 +1,5 @@
+import type { JSX } from "react";
+
 // overlay text found on top of project hero pages
 export default function ProjectHeroText(props: {
   h2: string;

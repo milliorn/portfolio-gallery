@@ -1,3 +1,5 @@
+import type { JSX } from "react";
+
 // overlay found on project hero image
 export default function ProjectHeroOverlay(): JSX.Element {
   return (
