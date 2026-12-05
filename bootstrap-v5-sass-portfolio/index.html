@@ -636,26 +636,29 @@
           <div class="col-12 col-lg-6 bg-white shadow p-3">
             <div class="form w-100 pb-2">
               <h4 class="display-3--title mb-5">start your project</h4>
-              <form action="#" class="row">
+              <!-- Demo form: there is no backend, so submissions are not sent -->
+              <form class="row" data-demo-form>
+                <p class="col-12 text-muted small">This form is a demo and doesn't send messages. Please reach me through the social links below.</p>
                 <div class="col-lg-6 col-md mb-3">
-                  <input type="text" placeholder="First Name" id="inputFirstName" class="shadow form-control form-control-lg">
+                  <input type="text" name="firstName" placeholder="First Name" id="inputFirstName" class="shadow form-control form-control-lg" autocomplete="given-name" required>
                 </div>
                 <div class="col-lg-6 col-md mb-3">
-                  <input type="text" placeholder="Last Name" id="inputLastName" class="shadow form-control form-control-lg">
+                  <input type="text" name="lastName" placeholder="Last Name" id="inputLastName" class="shadow form-control form-control-lg" autocomplete="family-name">
                 </div>
                 <div class="col-lg-12 mb-3">
-                  <input type="email" placeholder="email address" id="inputEmail" class="shadow form-control form-control-lg">
+                  <input type="email" name="email" placeholder="email address" id="inputEmail" class="shadow form-control form-control-lg" autocomplete="email" required>
                 </div>
                 <div class="col-lg-12 mb-3">
                   <textarea name="message" placeholder="message" id="message" rows="8"
-                    class="shadow form-control form-control-lg"></textarea>
+                    class="shadow form-control form-control-lg" required></textarea>
                 </div>
                 <div class="text-center d-grid mt-1">
-                  <button type="button" class="btn btn-primary rounded-pill pt-3 pb-3">
+                  <button type="submit" class="btn btn-primary rounded-pill pt-3 pb-3">
                     submit
                     <i class="fas fa-paper-plane"></i>
                   </button>
                 </div>
+                <p class="col-12 mt-3 mb-0 text-dark d-none" role="status" data-demo-status>Thanks! This form is only a demo, so your message wasn't sent. Please reach me through the social links below.</p>
               </form>
             </div>
           </div>
@@ -807,6 +810,14 @@
         'source': 'youtube',
         'width': 900,
         'autoPlayVideos': 'true',
+      });
+
+      // Demo contact form: keep validation, but show a note instead of sending
+      document.querySelectorAll('form[data-demo-form]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          form.querySelector('[data-demo-status]').classList.remove('d-none');
+        });
       });
     </script>
 
