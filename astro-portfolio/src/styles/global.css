@@ -30,6 +30,10 @@
 
 html {
   --background: white;
+  /* Hover background, card hover shadow and hover text */
+  --grey-100: #f2f2f2;
+  --grey-300: #cccccc;
+  --grey-800: #222222;
   --grey-200: #222222;
   /* #eaeaea; */
   --grey-400: #444444;
@@ -43,6 +47,10 @@ html {
 
 html.dark {
   --background: black;
+  /* Hover background, card hover shadow and hover text */
+  --grey-100: #1a1a1a;
+  --grey-300: #444444;
+  --grey-800: #eaeaea;
   --grey-200: #eaeaea;
   /* #222222; */
   --grey-400: #acacac;
