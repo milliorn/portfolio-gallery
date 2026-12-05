@@ -3,15 +3,12 @@
 
 version: 2
 updates:
-  # Maintain dependencies for GitHub Actions
+  # Maintain dependencies for GitHub Actions. Major updates are allowed here
+  # (and auto-approved by automerge.yml); npm entries below ignore them.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
-    ignore:
-      - dependency-name: "*"
-        update-types:
-          - "version-update:semver-major"
 
   # Maintain dependencies for npm (Bootstrap project)
   - package-ecosystem: "npm"
