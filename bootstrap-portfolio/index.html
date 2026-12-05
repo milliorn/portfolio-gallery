@@ -426,7 +426,12 @@
           </div>
 
           <div class="col-lg-6">
-            <form>
+            <!-- Demo form: there is no backend, so submissions are not sent -->
+            <form data-demo-form>
+              <p class="text-muted small">
+                This form is a demo and doesn't send messages. Please reach me
+                through the social links below.
+              </p>
               <input
                 id="name"
                 name="name"
@@ -434,6 +439,7 @@
                 placeholder="Name"
                 type="text"
                 autocomplete="name"
+                required
               />
               <input
                 id="email"
@@ -442,6 +448,7 @@
                 placeholder="Email"
                 type="email"
                 autocomplete="email"
+                required
               />
               <input
                 id="subject"
@@ -459,12 +466,17 @@
                   placeholder="Project Details"
                   rows="5"
                   autocomplete="off"
+                  required
                 ></textarea>
               </div>
+              <button type="submit" class="btn btn-success mt-3">
+                Contact Me
+              </button>
+              <p class="mt-3 mb-0 d-none" role="status" data-demo-status>
+                Thanks! This form is only a demo, so your message wasn't sent.
+                Please reach me through the social links below.
+              </p>
             </form>
-            <button type="button" class="btn btn-success mt-3">
-              Contact Me
-            </button>
           </div>
         </div>
       </div>
@@ -519,5 +531,13 @@
         header.classList.remove("navbarDark");
       }
     };
+
+    // Demo contact form: keep validation, but show a note instead of sending
+    document.querySelectorAll("form[data-demo-form]").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        form.querySelector("[data-demo-status]").classList.remove("d-none");
+      });
+    });
   </script>
 </html>
