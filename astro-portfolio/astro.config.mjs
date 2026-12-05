@@ -20,6 +20,8 @@ export default defineConfig({
   integrations: [
     AstroPWA({
       registerType: "autoUpdate",
+      // Pages are server-rendered, so there is no precached "/" to fall back to
+      workbox: { navigateFallback: null },
       manifest: {
         name: "Scott Milliorn Portfolio",
         short_name: "Milliorn",
