@@ -1,0 +1,67 @@
+---
+// css
+import "../styles/index.astro.css";
+import { Image } from "astro:assets";
+import Cards from "../components/Card/Cards.astro";
+import Main from "../layouts/Main.astro";
+import { url } from "../config";
+
+const text = {
+  title: "Scott Milliorn Portfolio",
+  developer: {
+    location: "California, USA",
+    name: "Scott Milliorn",
+    title: "Software Engineer",
+    details:
+      "Highly skilled and innovative professional with expertise in designing, developing, and maintaining web applications and software solutions. Deep understanding of modern web technologies and frameworks.",
+  },
+};
+---
+
+<Main title={text.title}>
+  <div class="profile">
+    <div class="profile__picture-container">
+      <Image
+        src={url.poster}
+        alt={text.developer.name}
+        class="profile__picture"
+        width={288}
+        height={288}
+        layout="constrained"
+        sizes="(min-width: 768px) 288px, 192px"
+        priority
+      />
+    </div>
+    <div class="profile__details">
+      <h1>{text.developer.name}</h1>
+      <h2>{text.developer.title}</h2>
+      <h3>{text.developer.location}</h3>
+      <p>
+        {text.developer.details}
+      </p>
+    </div>
+  </div>
+
+  <Cards
+    cards={[
+      {
+        gradientFrom: "#818cf8",
+        gradientTo: "#d8b4fe",
+        title: "Guiding Principles that Shape My Life",
+        to: "/philosophies",
+      },
+      {
+        gradientFrom: "#fde68a",
+        gradientTo: "#fca5a5",
+        title: "Summary of My Work History",
+        to: "/work",
+      },
+      {
+        gradientFrom: "#6ee7b7",
+        gradientTo: "#9333ea",
+        title: "Endeavors I Enjoy Beyond Technology",
+        to: "/tech",
+      },
+    ]}
+  />
+</Main>

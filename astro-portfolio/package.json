@@ -1,0 +1,73 @@
+{
+  "name": "portfolio",
+  "engines": {
+    "node": "^20.19.5 || ^22.13.0 || >=24.0.0"
+  },
+  "author": "Scott Milliorn",
+  "description": "A personal portfolio website built with Astro, showcasing projects and contact information",
+  "license": "GPL-3.0",
+  "private": true,
+  "repository": "https://github.com/milliorn/portfolio",
+  "type": "module",
+  "version": "0.0.5",
+  "keywords": [
+    "astro",
+    "astrojs",
+    "static-site",
+    "portfolio",
+    "personal-portfolio",
+    "developer-portfolio",
+    "web-development",
+    "frontend",
+    "ssg",
+    "netlify",
+    "typescript",
+    "javascript",
+    "css",
+    "resume"
+  ],
+  "scripts": {
+    "astro": "astro",
+    "astro:build": "astro build",
+    "astro:check": "astro check",
+    "astro:dev": "astro dev",
+    "astro:docs": "astro docs",
+    "astro:help": "astro --help",
+    "astro:info": "astro info",
+    "astro:preview": "astro preview",
+    "astro:sync": "astro sync",
+    "astro:telemetry": "astro telemetry",
+    "astro:verbose": "astro dev --verbose",
+    "astro:version": "astro version",
+    "lint:check": "npm run astro:check && npm run eslint:check && npm run prettier:check && npm run tsc:check",
+    "lint:fix": "npm run prettier:write && npm run eslint:fix",
+    "eslint:check": "eslint \"src/**/*.{ts,astro}\"",
+    "eslint:fix": "eslint \"src/**/*.{ts,astro}\" --fix",
+    "eslint:watch": "esw -w --clear --ext .ts,.astro src",
+    "prettier:check": "prettier . --check",
+    "prettier:write": "prettier --write .",
+    "tsc:check": "tsc --noEmit",
+    "tsc:watch": "tsc --watch"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/netlify": "^6.6.5",
+    "@astrojs/sitemap": "^3.7.4",
+    "@netlify/blobs": "^10.7.13",
+    "astro": "^5.18.1",
+    "unstorage": "^1.17.6"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@vite-pwa/astro": "^1.1.1",
+    "astro-eslint-parser": "^1.3.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-astro": "^1.6.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-watch": "^8.0.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,28 @@
+# Build / output folders
+build/
+dist/
+
+# Coverage reports
+coverage/
+
+# Astro cache and generated types
+.cache/
+.astro/
+
+# Netlify CLI state
+.netlify/
+
+# Dependencies
+node_modules/
+
+# Lockfiles (optional to skip formatting these)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Generated config / metadata
+npm-debug.log*
+yarn-error.log*
+
+# Environment files
+.env*

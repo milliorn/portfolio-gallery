@@ -1,0 +1,15 @@
+# Ignore node and build artifacts
+node_modules/
+dist/
+.astro/
+.cache/
+.netlify/
+public/
+
+# Ignore Astro-generated PWA files
+sw.js
+workbox-*.js
+manifest.webmanifest
+
+# Ignore lockfiles (optional for performance)
+package-lock.json
