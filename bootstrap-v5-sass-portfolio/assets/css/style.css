@@ -12235,8 +12235,7 @@ textarea.form-control-lg {
   z-index: 9999;
 }
 .back-to-top i {
-  -moz-columns: #fff;
-       columns: #fff;
+  color: #fff;
   font-size: 1rem;
   position: absolute;
   top: 50%;
