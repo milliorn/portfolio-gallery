@@ -1,0 +1,61 @@
+---
+import { Image } from "astro:assets";
+import Main from "./Main.astro";
+import type { BlogProps } from "./types";
+
+const { frontmatter } = Astro.props as BlogProps;
+const { title, poster, subtitle } = frontmatter;
+
+const developerName = "Scott Milliorn";
+const pageTitle = `${title} - ${developerName} Portfolio`;
+---
+
+<Main title={pageTitle}>
+  <figure class="figure">
+    <Image
+      src={poster}
+      alt=""
+      width={640}
+      height={640}
+      widths={[320, 480, 576, 1152]}
+      sizes="(min-width: 656px) 576px, calc(100vw - 80px)"
+      layout="constrained"
+      class="figure__image"
+    />
+    <figcaption class="figure__caption"></figcaption>
+  </figure>
+  <h1>{title}</h1>
+  <h2>{subtitle}</h2>
+  <slot />
+</Main>
+
+<style>
+  h1 + h2 {
+    margin-bottom: 3rem;
+  }
+
+  span {
+    text-transform: capitalize;
+  }
+
+  .figure {
+    margin: 0;
+  }
+
+  .figure__image {
+    aspect-ratio: 1 / 1;
+    border-radius: 0.75rem;
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    max-width: 100%;
+    object-fit: cover;
+  }
+
+  .figure__caption {
+    color: var(--grey-400);
+    font-size: 0.8rem;
+    margin: 0.5rem 0 1rem 0;
+    text-align: center;
+  }
+</style>

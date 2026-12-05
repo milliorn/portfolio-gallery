@@ -1,0 +1,9 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"],
+  "compilerOptions": {
+    // Not covered by astro/tsconfigs/strictest
+    "noPropertyAccessFromIndexSignature": true
+  }
+}
