@@ -1,11 +1,15 @@
 ---
 import { site } from "../../config";
+
+// Computed per render, not once at module load, so a long-lived server
+// instance doesn't keep showing last year's copyright after New Year.
+const year = new Date().getFullYear();
 ---
 
 <footer aria-label="Site Footer">
   <div class="container text-center">
     <p>
-      &copy; {site.year} {site.owner}
+      &copy; {year} {site.owner}
     </p>
     <p>All rights reserved</p>
   </div>
