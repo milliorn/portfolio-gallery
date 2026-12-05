@@ -9,5 +9,7 @@ const { cards } = Astro.props as CardListProps;
 
 <div class="cards">
   <!-- Dynamically render multiple Card components and spread the required card props -->
-  {cards.map((card) => <Card {...card} key={card.to} />)}
+  {cards.map((card) => (
+    <Card {...card} key={card.to} />
+  ))}
 </div>
