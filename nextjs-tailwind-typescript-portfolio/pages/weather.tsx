@@ -33,6 +33,7 @@ function WeatherTextBody(): JSX.Element {
         <Link
           href="https://openweathermap.org/"
           target="_blank"
+          rel="noopener noreferrer"
           className="text-blue-500 cursor-pointer"
         >
           OpenWeather API.{" "}
@@ -44,6 +45,7 @@ function WeatherTextBody(): JSX.Element {
         <Link
           href="https://rapidapi.com/wirefreethought/api/geodb-cities"
           target="_blank"
+          rel="noopener noreferrer"
           className="text-blue-500 cursor-pointer"
         >
           GeoDB Cities API.{" "}

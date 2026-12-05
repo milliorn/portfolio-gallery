@@ -32,6 +32,7 @@ function LandingPageTextBody() {
         <Link
           href="https://milliorn.github.io/SpaceX-Website/"
           target="_blank"
+          rel="noopener noreferrer"
           className="text-blue-500 cursor-pointer"
         >
           AstroJs{" "}
@@ -43,6 +44,7 @@ function LandingPageTextBody() {
         <Link
           href="https://github.com/milliorn/Portfolio"
           target="_blank"
+          rel="noopener noreferrer"
           className="text-blue-500 cursor-pointer"
         >
           portfoilio.

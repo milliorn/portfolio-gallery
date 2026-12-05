@@ -12,6 +12,7 @@ export default function HeroLinks(): JSX.Element {
           aria-label={hero.label}
           href={hero.href}
           target="_blank"
+          rel="noopener noreferrer"
         >
           <div className={hero.style}>{hero.icon}</div>
         </Link>
