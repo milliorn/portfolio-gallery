@@ -120,7 +120,8 @@ a:hover {
 
 /* ========== Mobile Styles ========== */
 @media (max-width: 768px) {
-  .nav-toggle {
+  /* The toggle only works with JS; without it the menu is always shown */
+  .js .nav-toggle {
     display: flex;
   }
 
