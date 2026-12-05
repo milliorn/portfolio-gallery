@@ -98,8 +98,16 @@ a:hover {
   border-radius: 2px;
 }
 
+/* Move the outer bars onto the middle one so the X crosses at the centre.
+   Distance between bar centres = bar height + gap, where space-around gives
+   gap = (content height - 3 bars) / 3, and content height
+   = 3rem - 2 * 0.5rem padding - 2 * 1px border = 2rem - 2px. */
+.nav-toggle {
+  --bar-shift: calc(0.2rem + (2rem - 2px - 3 * 0.2rem) / 3);
+}
+
 .nav-toggle.open .bar:nth-child(1) {
-  transform: translateY(4px) rotate(45deg);
+  transform: translateY(var(--bar-shift)) rotate(45deg);
 }
 
 .nav-toggle.open .bar:nth-child(2) {
@@ -107,7 +115,7 @@ a:hover {
 }
 
 .nav-toggle.open .bar:nth-child(3) {
-  transform: translateY(-16px) rotate(-45deg);
+  transform: translateY(calc(-1 * var(--bar-shift))) rotate(-45deg);
 }
 
 /* ========== Accessibility: Reduced Motion ========== */
