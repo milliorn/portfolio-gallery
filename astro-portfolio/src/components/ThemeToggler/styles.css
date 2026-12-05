@@ -1,4 +1,4 @@
-button {
+#theme-toggle {
   align-items: center;
   background: var(--background);
   border-radius: 0.5rem;
@@ -12,12 +12,12 @@ button {
   width: 3rem;
 }
 
-button:hover {
+#theme-toggle:hover {
   /* Make the button smaller (scale down) when hovered */
   transform: scale(0.95);
 }
 
-button:active {
+#theme-toggle:active {
   /** Return the button to its standard size when active */
   transform: scale(1);
 }
