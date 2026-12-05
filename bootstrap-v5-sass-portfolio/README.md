@@ -3,17 +3,15 @@
 For Development (requires Node.js 24 or newer):
 
 ```bash
-npm install
+npm ci
 npm run compile:sass
 ```
 
-`compile:sass` watches for changes and keeps running. Before committing, stop it (Ctrl+C) and add vendor prefixes to the compiled CSS once:
+`compile:sass` watches for changes and keeps running. Before committing, stop it (Ctrl+C), then add vendor prefixes to the compiled CSS once (a recompile would overwrite them):
 
 ```bash
 npm run postcss
 ```
-
-Run this after the watcher has stopped: any recompile overwrites the CSS and removes the prefixes.
 
 ⭐️ Resources ⭐️\
 🔗 SASS: <https://sass-lang.com/guide> \
