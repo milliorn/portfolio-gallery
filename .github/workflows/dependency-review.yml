@@ -22,11 +22,6 @@ permissions:
   # Required for comment-summary-in-pr to post results as a PR comment.
   pull-requests: write
 
-env:
-  # Opt into Node.js 24 now ahead of the June 2, 2026 forced migration.
-  # Avoids a breaking change when GitHub drops Node.js 20 support for actions.
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
   dependency-review:
     runs-on: ubuntu-latest
@@ -34,7 +29,7 @@ jobs:
     steps:
       # Check out the repository so the action can read the manifest files.
       - name: Checkout repository
-        uses: actions/checkout@v6.1.0
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
 
@@ -42,7 +37,7 @@ jobs:
       # at low severity or higher is introduced by this PR.
       # Commonly enabled options, see https://github.com/actions/dependency-review-action#configuration-options for all available options.
       - name: Dependency Review
-        uses: actions/dependency-review-action@v4.9.0
+        uses: actions/dependency-review-action@v5.0.1
         with:
           comment-summary-in-pr: on-failure
           fail-on-severity: low
