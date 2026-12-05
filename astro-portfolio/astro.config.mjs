@@ -1,4 +1,4 @@
-import AstroPWA from "@vite-pwa/astro";
+import { AstroPWAIntegration as AstroPWA } from "@vite-pwa/astro";
 
 import netlify from "@astrojs/netlify";
 import sitemap from "@astrojs/sitemap";
