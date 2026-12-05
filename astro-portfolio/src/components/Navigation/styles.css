@@ -1,8 +1,5 @@
 /* ========== Base Navigation Styles ========== */
-button {
-  border: 1px solid white;
-}
-
+/* Selectors are scoped to the nav so they don't restyle other links/buttons. */
 nav {
   padding-top: 4rem;
   /* border: 1px solid white; */
@@ -26,7 +23,7 @@ nav li {
   padding: 0;
 }
 
-a {
+#main-nav a {
   border-radius: 0.25rem;
   color: var(--grey-600);
   padding: 0.5rem 1rem;
@@ -37,12 +34,12 @@ a {
     color 0.2s ease-in-out;
 }
 
-a.active {
+#main-nav a.active {
   background-color: var(--grey-200);
   color: var(--background);
 }
 
-a:hover {
+#main-nav a:hover {
   background-color: var(--grey-100);
   color: var(--grey-800);
 }
@@ -88,6 +85,16 @@ a:hover {
   border-radius: 0.5rem;
   cursor: pointer;
   transition: border-color 0.2s ease-in-out;
+}
+
+/* Match the theme toggle's press feedback (it used to come from a bare
+   `button` rule in ThemeToggler/styles.css). */
+.nav-toggle:hover {
+  transform: scale(0.95);
+}
+
+.nav-toggle:active {
+  transform: scale(1);
 }
 
 .nav-toggle .bar {
@@ -224,12 +231,12 @@ html.dark #main-nav {
   );
 }
 
-html.dark a:hover {
+html.dark #main-nav a:hover {
   background-color: var(--grey-200);
   color: var(--background);
 }
 
-html.dark a.active {
+html.dark #main-nav a.active {
   color: var(--background);
 }
 
