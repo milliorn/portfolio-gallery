@@ -1,3 +1,5 @@
+import type { JSX } from "react";
+
 // text heading for project body
 export default function ProjectTextHeading(): JSX.Element {
   return (

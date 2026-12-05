@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import ContactButtonsContainer from "./ContactButtonsContainer";
 
 // holds text and buttons in contact

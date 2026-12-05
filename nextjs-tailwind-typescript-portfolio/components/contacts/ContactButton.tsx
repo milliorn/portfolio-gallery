@@ -1,4 +1,4 @@
-import { ReactElement, JSXElementConstructor } from "react";
+import { ReactElement, JSXElementConstructor, JSX } from "react";
 
 // template for contact buttons
 export default function ContactButton(props: {

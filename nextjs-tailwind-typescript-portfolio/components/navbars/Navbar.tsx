@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, JSX } from "react";
 
 import NavbarLogoGlobal from "./NavbarLogoGlobal";
 import NavbarBottomSideMenu from "./NavbarBottomSideMenu";

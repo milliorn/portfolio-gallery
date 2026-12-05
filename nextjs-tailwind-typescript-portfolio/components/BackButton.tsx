@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import Link from "next/link";
 
 // link found in project pages that navigates you back to previous page

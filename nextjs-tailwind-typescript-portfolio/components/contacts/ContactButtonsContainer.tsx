@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import Link from "next/link";
 import ContactButton from "./ContactButton";
 import { contactButtons } from "./contactButtons";

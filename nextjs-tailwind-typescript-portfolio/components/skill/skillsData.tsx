@@ -3,7 +3,7 @@ import { FaStrava, FaNodeJs } from "react-icons/fa";
 import {
   SiBootstrap,
   SiBulma,
-  SiCss3,
+  SiCss,
   SiDocker,
   SiDotnet,
   SiElectron,
@@ -33,7 +33,7 @@ export const skillsData = [
   {
     href: "https://github.com/milliorn?tab=repositories&q=css&type=public&language=&sort=",
     style: "m-auto p-1 bg-blue-700 text-white sm:text-5xl",
-    icon: <SiCss3 />,
+    icon: <SiCss />,
     h3: "CSS",
   },
   {

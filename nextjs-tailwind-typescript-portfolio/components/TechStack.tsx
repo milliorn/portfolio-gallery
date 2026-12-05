@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { RiRadioButtonFill } from "react-icons/ri";
 
 // generate tech stack element found in project pages
