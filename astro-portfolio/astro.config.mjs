@@ -18,7 +18,24 @@ export default defineConfig({
     domains: ["picsum.photos"],
   },
   integrations: [
-    AstroPWA(),
+    AstroPWA({
+      registerType: "autoUpdate",
+      manifest: {
+        name: "Scott Milliorn Portfolio",
+        short_name: "Milliorn",
+        description: "My Professional Portfolio, Scott Milliorn",
+        theme_color: "#000000",
+        background_color: "#ffffff",
+        icons: [
+          {
+            src: "/nintendo2.svg",
+            sizes: "any",
+            type: "image/svg+xml",
+            purpose: "any",
+          },
+        ],
+      },
+    }),
     sitemap({
       i18n: {
         // https://docs.astro.build/en/guides/integrations-guide/sitemap/#i18n
