@@ -38,7 +38,8 @@ import "./styles.css";
 
 <script is:inline>
   document.addEventListener("DOMContentLoaded", () => {
-    const { pathname } = window.location;
+    // Nav hrefs have no trailing slash, but "/about/" is served too.
+    const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
     const navMenu = document.querySelector("#main-nav");
     const toggle = document.querySelector(".nav-toggle");
 
