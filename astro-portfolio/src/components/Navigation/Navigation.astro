@@ -21,20 +21,18 @@ import "./styles.css";
   </div>
 
   <ul id="main-nav">
-    {
-      navLinks.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            aria-label={link.ariaLabel ?? link.label}
-            target={link.external ? "_blank" : undefined}
-            rel={link.external ? "noopener noreferrer" : undefined}
-          >
-            {link.label}
-          </a>
-        </li>
-      ))
-    }
+    {navLinks.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          aria-label={link.ariaLabel ?? link.label}
+          target={link.external ? "_blank" : undefined}
+          rel={link.external ? "noopener noreferrer" : undefined}
+        >
+          {link.label}
+        </a>
+      </li>
+    ))}
   </ul>
 </nav>
 
