@@ -4,11 +4,11 @@ import type { SocialLink } from "./types";
 export const socialLinks: SocialLink[] = [
   {
     href: url.github,
-    text: "Github",
+    text: "GitHub",
   },
   {
     href: url.linkedin,
-    text: "Linkedin",
+    text: "LinkedIn",
   },
   {
     href: url.twitter,
