@@ -51,32 +51,39 @@ import "./styles.css";
 
     if (!toggle) return;
 
-    toggle.addEventListener("click", () => {
-      const isOpen = toggle.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
+    // Only one pending "end of close animation" timer at a time, so an old
+    // timer can't cut a later close animation short.
+    let closeTimer;
 
-      if (isOpen) {
+    const openMenu = () => {
+      clearTimeout(closeTimer);
+      toggle.classList.add("open");
+      toggle.setAttribute("aria-expanded", "true");
+      navMenu?.classList.remove("closing");
+      navMenu?.classList.add("open");
+    };
+
+    const closeMenu = () => {
+      clearTimeout(closeTimer);
+      toggle.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      navMenu?.classList.add("closing");
+      navMenu?.classList.remove("open");
+      closeTimer = setTimeout(() => {
         navMenu?.classList.remove("closing");
-        navMenu?.classList.add("open");
+      }, 600);
+    };
+
+    toggle.addEventListener("click", () => {
+      if (toggle.classList.contains("open")) {
+        closeMenu();
       } else {
-        navMenu?.classList.add("closing");
-        navMenu?.classList.remove("open");
-        setTimeout(() => {
-          navMenu?.classList.remove("closing");
-        }, 600);
+        openMenu();
       }
     });
 
-    navMenu?.querySelectorAll("a").forEach((link) =>
-      link.addEventListener("click", () => {
-        toggle.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        navMenu?.classList.add("closing");
-        navMenu?.classList.remove("open");
-        setTimeout(() => {
-          navMenu?.classList.remove("closing");
-        }, 600);
-      })
-    );
+    navMenu
+      ?.querySelectorAll("a")
+      .forEach((link) => link.addEventListener("click", closeMenu));
   });
 </script>
