@@ -18,15 +18,23 @@ sass-portfolio:
       - any-glob-to-any-file:
           - sass-portfolio/**
 
+astro-portfolio:
+  - changed-files:
+      - any-glob-to-any-file:
+          - astro-portfolio/**
+
 components:
   - changed-files:
       - any-glob-to-any-file:
           - nextjs-tailwind-typescript-portfolio/components/**
+          - astro-portfolio/src/components/**
+          - astro-portfolio/src/layouts/**
 
 pages:
   - changed-files:
       - any-glob-to-any-file:
           - nextjs-tailwind-typescript-portfolio/pages/**
+          - astro-portfolio/src/pages/**
 
 styles:
   - changed-files:
@@ -55,6 +63,7 @@ assets:
       - any-glob-to-any-file:
           - nextjs-tailwind-typescript-portfolio/public/**
           - bootstrap-v5-sass-portfolio/assets/**
+          - astro-portfolio/public/**
 
 config:
   - changed-files:
@@ -64,6 +73,8 @@ config:
           - "**/*.config.mjs"
           - "**/.eslintrc*"
           - "**/.prettierrc*"
+          - "**/.prettierignore"
+          - "**/.markdownlint*"
           - "**/tsconfig*.json"
           - "**/tailwind.config*"
           - "**/next.config*"
