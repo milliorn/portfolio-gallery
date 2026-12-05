@@ -18,6 +18,11 @@ sass-portfolio:
       - any-glob-to-any-file:
           - sass-portfolio/**
 
+astro-portfolio:
+  - changed-files:
+      - any-glob-to-any-file:
+          - astro-portfolio/**
+
 components:
   - changed-files:
       - any-glob-to-any-file:
@@ -55,6 +60,7 @@ assets:
       - any-glob-to-any-file:
           - nextjs-tailwind-typescript-portfolio/public/**
           - bootstrap-v5-sass-portfolio/assets/**
+          - astro-portfolio/public/**
 
 config:
   - changed-files:
