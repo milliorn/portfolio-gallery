@@ -14,6 +14,7 @@ export default function SkillsContainer(): JSX.Element {
           <Link
             href={skillData.href}
             target="_blank"
+            rel="noopener noreferrer"
             className="grid grid-cols-2 gap-4 justify-center items-center"
           >
             <div className={skillData.style}>{skillData.icon}</div>

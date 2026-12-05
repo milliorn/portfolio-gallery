@@ -35,6 +35,7 @@ function MovieDatabaseTextBody(): JSX.Element {
         <Link
           href="https://reactjs.org/docs/components-and-props.html"
           target="_blank"
+          rel="noopener noreferrer"
           className="text-blue-500 cursor-pointer"
         >
           here.{" "}
@@ -46,6 +47,7 @@ function MovieDatabaseTextBody(): JSX.Element {
         <Link
           href="https://www.themoviedb.org/"
           target="_blank"
+          rel="noopener noreferrer"
           className="text-blue-500 cursor-pointer"
         >
           The Movie Database API.{" "}
