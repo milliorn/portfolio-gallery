@@ -32,3 +32,23 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+
+  # Maintain dependencies for npm (Astro project)
+  - package-ecosystem: "npm"
+    directory: "/astro-portfolio"
+    schedule:
+      interval: "monthly"
+    # Astro and its integrations release in lockstep; bump them together.
+    groups:
+      astro:
+        patterns:
+          - "astro"
+          - "@astrojs/*"
+          - "@vite-pwa/astro"
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
