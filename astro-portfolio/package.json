@@ -71,9 +71,15 @@
     "typescript-eslint": "^8.74.0"
   },
   "overrides": {
-    "glob": "^14.0.7",
-    "minimatch": "^11.0.10",
-    "readdir-glob": "^4.0.0",
-    "tar": "^8.1.2"
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.2"
+    },
+    "@netlify/edge-bundler": {
+      "tar": "^8.1.2"
+    },
+    "@netlify/zip-it-and-ship-it": {
+      "glob": "^14.0.7",
+      "minimatch": "^11.0.10"
+    }
   }
 }
