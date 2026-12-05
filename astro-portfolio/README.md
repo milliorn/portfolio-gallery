@@ -1,8 +1,6 @@
 # Scott Milliorn — Personal Portfolio
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/ca85c3ca-1f14-47c8-a7c7-1b4abbed0eff/deploy-status)](https://app.netlify.com/sites/milliorn-portfolio/deploys)
-[![CodeQL](https://github.com/milliorn/portfolio/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/milliorn/portfolio/actions/workflows/github-code-scanning/codeql)
-
 A personal portfolio website for Scott Milliorn, a Software Engineer based in California. The site showcases work history, guiding philosophies, and interests beyond technology. Built as a server-rendered Progressive Web App and deployed continuously to Netlify.
 
 **Live site:** [milliorn-portfolio.netlify.app](https://milliorn-portfolio.netlify.app)
@@ -26,7 +24,7 @@ A personal portfolio website for Scott Milliorn, a Software Engineer based in Ca
 
 | Layer      | Technology                          |
 | ---------- | ----------------------------------- |
-| Framework  | [Astro](https://astro.build/) v5    |
+| Framework  | [Astro](https://astro.build/) v7    |
 | Language   | TypeScript                          |
 | Adapter    | `@astrojs/netlify` (SSR)            |
 | Hosting    | [Netlify](https://www.netlify.com/) |
@@ -75,8 +73,8 @@ src/
 
 ```bash
 # Clone the repository
-git clone https://github.com/milliorn/portfolio.git
-cd portfolio
+git clone https://github.com/milliorn/portfolio-gallery.git
+cd portfolio-gallery/astro-portfolio
 
 # Install dependencies
 npm install
