@@ -7,7 +7,11 @@
   "description": "A personal portfolio website built with Astro, showcasing projects and contact information",
   "license": "GPL-3.0",
   "private": true,
-  "repository": "https://github.com/milliorn/portfolio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/milliorn/portfolio-gallery",
+    "directory": "astro-portfolio"
+  },
   "type": "module",
   "version": "0.0.5",
   "keywords": [
