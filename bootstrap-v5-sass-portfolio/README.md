@@ -1,9 +1,16 @@
 # Bootstrap-v5-Sass-Portfolio
 
-For Development:
+For Development (requires Node.js 22.12 or newer):
 
 ```bash
+npm install
 npm run compile:sass
+```
+
+To add vendor prefixes to the compiled CSS:
+
+```bash
+npm run postcss
 ```
 
 ⭐️ Resources ⭐️\
