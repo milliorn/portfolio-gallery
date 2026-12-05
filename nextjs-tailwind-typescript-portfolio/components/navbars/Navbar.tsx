@@ -29,13 +29,12 @@ export default function Navbar(): JSX.Element {
   useEffect(() => {
     // show/hide shadow on navbar based on viewpoint
     const handleShadow = () => {
-      if (window.scrollY >= 90) {
-        setShadow(true);
-      } else {
-        setShadow(false);
-      }
+      setShadow(window.scrollY >= 90);
     };
     window.addEventListener("scroll", handleShadow);
+
+    // remove the listener on unmount so it can't fire for a stale component
+    return () => window.removeEventListener("scroll", handleShadow);
   }, []);
 
   const showHideNavbar: string = nav
