@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { JSX } from "react";
+import type { JSX } from "react";
 
 // image container for contact
 export default function ContactImage(): JSX.Element {
