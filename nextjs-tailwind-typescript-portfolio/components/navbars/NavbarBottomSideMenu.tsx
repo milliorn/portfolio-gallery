@@ -41,7 +41,7 @@ export default function NavbarBottomSideMenu(): JSX.Element {
 
       <div className="flex items-center justify-evenly my-4 w-full sm:w-4/5">
         {sideMenuNavbarData.map((e) => (
-          <Link href={e.href} target="_blank" key={e.href}>
+          <Link href={e.href} target="_blank" rel="noopener noreferrer" key={e.href}>
             <div className={e.className}>{e.icon}</div>
           </Link>
         ))}
