@@ -69,13 +69,27 @@ const head = {
         const root = document.documentElement;
         const media = window.matchMedia("(prefers-color-scheme: dark)");
 
+        // localStorage throws when the browser blocks site storage (some
+        // privacy modes, cookies disabled); treat that as "no saved choice".
+        const getUserTheme = () => {
+          try {
+            return localStorage.getItem("userTheme");
+          } catch {
+            return null;
+          }
+        };
+
         // The legacy "theme" key was auto-seeded on every visit regardless of
         // whether the user ever made a choice, so it carries no signal that
         // distinguishes an explicit choice from an accidental default. Drop
         // it rather than migrating it, so returning visitors resume following
         // system preference instead of being locked to a stale guess.
-        localStorage.removeItem("theme");
-        const userTheme = localStorage.getItem("userTheme");
+        try {
+          localStorage.removeItem("theme");
+        } catch {
+          // Storage is blocked, so there is nothing to clean up.
+        }
+        const userTheme = getUserTheme();
 
         // Apply the user's explicit choice, falling back to system preference
         const isDark = userTheme ? userTheme === "dark" : media.matches;
@@ -83,7 +97,7 @@ const head = {
 
         // Keep following system preference until the user explicitly chooses a theme
         media.addEventListener("change", (e) => {
-          if (!localStorage.getItem("userTheme")) {
+          if (!getUserTheme()) {
             root.classList.toggle("dark", e.matches);
           }
         });

@@ -24,7 +24,11 @@ import "./styles.css";
 
     toggle?.addEventListener("click", () => {
       const isDark = root.classList.toggle("dark");
-      localStorage.setItem("userTheme", isDark ? "dark" : "light");
+      try {
+        localStorage.setItem("userTheme", isDark ? "dark" : "light");
+      } catch {
+        // Storage is blocked: the theme still switches, it just isn't saved.
+      }
     });
   });
 </script>
