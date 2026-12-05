@@ -20,9 +20,13 @@
   ],
   "author": "Scott Milliorn",
   "license": "ISC",
+  "engines": {
+    "node": ">=22.12"
+  },
   "devDependencies": {
     "autoprefixer": "^10.7.1",
     "concurrently": "^10.1.0",
+    "postcss": "^8.5.34",
     "sass": "1.108.2"
   },
   "dependencies": {
