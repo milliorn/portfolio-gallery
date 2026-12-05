@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { JSX } from "react";
+import type { JSX } from "react";
 
 // about text component
 function AboutText(): JSX.Element {
