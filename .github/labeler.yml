@@ -58,6 +58,11 @@ javascript:
           - "**/*.mjs"
           - "**/*.cjs"
 
+astro:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.astro"
+
 assets:
   - changed-files:
       - any-glob-to-any-file:
