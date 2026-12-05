@@ -66,7 +66,7 @@ src/
 
 ## Prerequisites
 
-- **Node.js** `^20.19.5 || ^22.13.0 || >=24.0.0`
+- **Node.js** `>=22.23.4`
 - **npm** (bundled with Node.js)
 
 ---
