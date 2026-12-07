@@ -9,11 +9,18 @@ const year = new Date().getFullYear();
 <footer aria-label="Site Footer">
   <div class="container text-center">
     <p>
-      &copy; {year} {site.owner}
+      &copy; <span data-copyright-year>{year}</span> {site.owner}
     </p>
     <p>All rights reserved</p>
   </div>
 </footer>
+
+<script>
+  // The server renders its own (UTC) year; switch to the visitor's local year
+  // so the copyright is right around New Year in every timezone.
+  const yearEl = document.querySelector("[data-copyright-year]");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+</script>
 
 <style>
   footer {
