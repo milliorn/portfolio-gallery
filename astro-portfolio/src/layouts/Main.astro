@@ -97,7 +97,7 @@ const head = {
 
         // Keep following system preference until the user explicitly chooses a theme
         media.addEventListener("change", (e) => {
-          if (!getUserTheme()) {
+          if (!root.dataset.userTheme && !getUserTheme()) {
             root.classList.toggle("dark", e.matches);
           }
         });
