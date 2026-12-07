@@ -5,8 +5,8 @@ import "./styles.css";
 
 <nav class="links" aria-label="Social Links">
   <ul>
-    {socialLinks.map((e, i) => (
-      <li id={`${i}+${e.text}`}>
+    {socialLinks.map((e) => (
+      <li>
         <a
           href={e.href}
           target="_blank"
