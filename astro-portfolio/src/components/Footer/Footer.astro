@@ -1,8 +1,8 @@
 ---
 import { site } from "../../config";
 
-// Computed per render, not once at module load, so a long-lived server
-// instance doesn't keep showing last year's copyright after New Year.
+// Computed per render, not once at module load. This only keeps the year
+// current for uncached responses; the script below corrects cached pages.
 const year = new Date().getFullYear();
 ---
 
@@ -16,10 +16,13 @@ const year = new Date().getFullYear();
 </footer>
 
 <script>
-  // The server renders its own (UTC) year; switch to the visitor's local year
-  // so the copyright is right around New Year in every timezone.
-  const yearEl = document.querySelector("[data-copyright-year]");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  // The server renders the year in its own timezone (UTC) and the page may be
+  // cached, so use the visitor's local year. Ignore clocks that are badly off.
+  const yearEl = document.querySelector<HTMLElement>("[data-copyright-year]");
+  const localYear = new Date().getFullYear();
+  if (yearEl && Math.abs(localYear - Number(yearEl.textContent)) <= 1) {
+    yearEl.textContent = String(localYear);
+  }
 </script>
 
 <style>
