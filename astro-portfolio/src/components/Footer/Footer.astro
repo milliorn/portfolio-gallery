@@ -1,15 +1,26 @@
 ---
 import { site } from "../../config";
+
+// Computed per render, not once at module load. This only keeps the year
+// current for uncached responses; the script below corrects cached pages.
+const year = new Date().getFullYear();
 ---
 
 <footer aria-label="Site Footer">
   <div class="container text-center">
     <p>
-      &copy; {site.year} {site.owner}
+      &copy; <span data-copyright-year>{year}</span> {site.owner}
     </p>
     <p>All rights reserved</p>
   </div>
 </footer>
+
+<script>
+  // The server renders the year in its own timezone (UTC) and the page may be
+  // cached, so use the visitor's local year.
+  const yearEl = document.querySelector("[data-copyright-year]");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+</script>
 
 <style>
   footer {
