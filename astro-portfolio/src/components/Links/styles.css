@@ -44,6 +44,12 @@
   color: var(--grey-800);
 }
 
+/* Same inverted dark-mode hover as the main nav links */
+html.dark .links a:hover {
+  background-color: var(--grey-200);
+  color: var(--background);
+}
+
 /* Responsive stacking at small screen widths */
 @media (max-width: 414px) {
   .links ul {

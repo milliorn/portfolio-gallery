@@ -1,5 +1,7 @@
 /* ========== Base Navigation Styles ========== */
-/* Selectors are scoped to the nav so they don't restyle other links/buttons. */
+/* Link selectors are scoped to #main-nav so they don't restyle other links.
+   :where() keeps them as specific as a bare `a`, so global.css's link colours
+   still apply to the nav exactly as before. */
 nav {
   padding-top: 4rem;
   /* border: 1px solid white; */
@@ -23,7 +25,7 @@ nav li {
   padding: 0;
 }
 
-#main-nav a {
+:where(#main-nav) a {
   border-radius: 0.25rem;
   color: var(--grey-600);
   padding: 0.5rem 1rem;
@@ -34,12 +36,12 @@ nav li {
     color 0.2s ease-in-out;
 }
 
-#main-nav a.active {
+:where(#main-nav) a.active {
   background-color: var(--grey-200);
   color: var(--background);
 }
 
-#main-nav a:hover {
+:where(#main-nav) a:hover {
   background-color: var(--grey-100);
   color: var(--grey-800);
 }
@@ -231,12 +233,12 @@ html.dark #main-nav {
   );
 }
 
-html.dark #main-nav a:hover {
+html.dark :where(#main-nav) a:hover {
   background-color: var(--grey-200);
   color: var(--background);
 }
 
-html.dark #main-nav a.active {
+html.dark :where(#main-nav) a.active {
   color: var(--background);
 }
 
