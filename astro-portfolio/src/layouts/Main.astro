@@ -69,27 +69,23 @@ const head = {
         const root = document.documentElement;
         const media = window.matchMedia("(prefers-color-scheme: dark)");
 
-        // localStorage throws when the browser blocks site storage (some
-        // privacy modes, cookies disabled); treat that as "no saved choice".
-        const getUserTheme = () => {
-          try {
-            return localStorage.getItem("userTheme");
-          } catch {
-            return null;
-          }
-        };
-
-        // The legacy "theme" key was auto-seeded on every visit regardless of
-        // whether the user ever made a choice, so it carries no signal that
-        // distinguishes an explicit choice from an accidental default. Drop
-        // it rather than migrating it, so returning visitors resume following
-        // system preference instead of being locked to a stale guess.
+        let userTheme = null;
         try {
+          // The legacy "theme" key was auto-seeded on every visit regardless of
+          // whether the user ever made a choice, so it carries no signal that
+          // distinguishes an explicit choice from an accidental default. Drop
+          // it rather than migrating it, so returning visitors resume following
+          // system preference instead of being locked to a stale guess.
           localStorage.removeItem("theme");
+          userTheme = localStorage.getItem("userTheme");
         } catch {
-          // Storage is blocked, so there is nothing to clean up.
+          // localStorage throws when the browser blocks site storage (some
+          // privacy modes, cookies disabled); treat that as "no saved choice".
         }
-        const userTheme = getUserTheme();
+
+        // data-user-theme on <html> holds the explicit choice for this page;
+        // the theme toggle updates it too.
+        if (userTheme) root.dataset.userTheme = userTheme;
 
         // Apply the user's explicit choice, falling back to system preference
         const isDark = userTheme ? userTheme === "dark" : media.matches;
@@ -97,7 +93,7 @@ const head = {
 
         // Keep following system preference until the user explicitly chooses a theme
         media.addEventListener("change", (e) => {
-          if (!root.dataset.userTheme && !getUserTheme()) {
+          if (!root.dataset.userTheme) {
             root.classList.toggle("dark", e.matches);
           }
         });
