@@ -46,8 +46,3 @@ export const socialLinks: readonly SocialLink[] = [
 // base classes for the large round buttons in the hero and contact sections
 export const largeSocialButtonClass =
   "rounded-full shadow-lg shadow-gray-400 p-6 cursor-pointer hover:scale-110 ease-in duration-300";
-
-// class string for a round social icon button
-export function socialButtonClass(base: string, link: SocialLink): string {
-  return link.colorClass ? `${base} ${link.colorClass}` : base;
-}
