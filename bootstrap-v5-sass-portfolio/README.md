@@ -15,7 +15,7 @@ npm run postcss
 
 ⭐️ Resources ⭐️\
 🔗 SASS: <https://sass-lang.com/guide> \
-🔗 Bootstrap 5: <https://getbootstrap.com/docs/5.0/getting-started/introduction> \
+🔗 Bootstrap 5: <https://getbootstrap.com/docs/5.3/getting-started/introduction/> \
 🔗 Google fonts: <https://fonts.google.com> \
 🔗 Fontawesome: <https://fontawesome.com/start> \
 🔗 Tablericons: <https://tablericons.com> \
