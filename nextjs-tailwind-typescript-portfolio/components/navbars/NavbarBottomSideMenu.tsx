@@ -33,6 +33,7 @@ export default function NavbarBottomSideMenu(): JSX.Element {
       <div className="flex items-center justify-evenly my-4 w-full sm:w-4/5">
         {sideMenuLinks.map((link) => (
           <Link
+            aria-label={link.label}
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
