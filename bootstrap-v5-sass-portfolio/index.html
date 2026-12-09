@@ -636,26 +636,31 @@
           <div class="col-12 col-lg-6 bg-white shadow p-3">
             <div class="form w-100 pb-2">
               <h4 class="display-3--title mb-5">start your project</h4>
-              <form action="#" class="row">
+              <!-- Demo form: there is no backend, so it never submits. The submit
+                   button starts disabled and only the script enables it, so
+                   nothing is sent without JavaScript. -->
+              <form class="row" data-demo-form>
+                <p class="col-12 text-muted small">This form is a demo and doesn't send messages. Please reach me through the social links below.</p>
                 <div class="col-lg-6 col-md mb-3">
-                  <input type="text" placeholder="First Name" id="inputFirstName" class="shadow form-control form-control-lg">
+                  <input type="text" name="firstName" placeholder="First Name" id="inputFirstName" class="shadow form-control form-control-lg" autocomplete="given-name" required>
                 </div>
                 <div class="col-lg-6 col-md mb-3">
-                  <input type="text" placeholder="Last Name" id="inputLastName" class="shadow form-control form-control-lg">
+                  <input type="text" name="lastName" placeholder="Last Name" id="inputLastName" class="shadow form-control form-control-lg" autocomplete="family-name">
                 </div>
                 <div class="col-lg-12 mb-3">
-                  <input type="email" placeholder="email address" id="inputEmail" class="shadow form-control form-control-lg">
+                  <input type="email" name="email" placeholder="email address" id="inputEmail" class="shadow form-control form-control-lg" autocomplete="email" required>
                 </div>
                 <div class="col-lg-12 mb-3">
                   <textarea name="message" placeholder="message" id="message" rows="8"
-                    class="shadow form-control form-control-lg"></textarea>
+                    class="shadow form-control form-control-lg" required></textarea>
                 </div>
                 <div class="text-center d-grid mt-1">
-                  <button type="button" class="btn btn-primary rounded-pill pt-3 pb-3">
+                  <button type="submit" class="btn btn-primary rounded-pill pt-3 pb-3" data-demo-submit disabled>
                     submit
                     <i class="fas fa-paper-plane"></i>
                   </button>
                 </div>
+                <p class="col-12 mb-0 text-dark" role="status" data-demo-status data-message="Thanks! This form is only a demo, so your message wasn't sent. Please reach me through the social links below."></p>
               </form>
             </div>
           </div>
@@ -807,6 +812,36 @@
         'source': 'youtube',
         'width': 900,
         'autoPlayVideos': 'true',
+      });
+    </script>
+
+    <!-- Separate script so the demo form still works if the lightbox fails -->
+    <script>
+      // Demo contact form: the submit button starts disabled, so nothing can be
+      // sent without JavaScript. Enable it, let the browser validate (button or
+      // Enter), then show a note instead of sending. The status region is
+      // always rendered so screen readers announce the text.
+      document.querySelectorAll('form[data-demo-form]').forEach((form) => {
+        const status = form.querySelector('[data-demo-status]');
+        const clearStatus = () => {
+          if (!status) return;
+          status.textContent = '';
+          status.classList.remove('mt-3');
+        };
+        // An invalid retry hides the old note; "invalid" doesn't bubble.
+        form.addEventListener('invalid', clearStatus, true);
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          clearStatus();
+          if (!status) return;
+          // Set on the next frame so a repeat message is announced again.
+          requestAnimationFrame(() => {
+            status.textContent = status.dataset.message;
+            status.classList.add('mt-3');
+          });
+        });
+        const submit = form.querySelector('[data-demo-submit]');
+        if (submit) submit.disabled = false;
       });
     </script>
 

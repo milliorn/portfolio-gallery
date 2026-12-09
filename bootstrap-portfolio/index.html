@@ -438,7 +438,13 @@
           </div>
 
           <div class="col-lg-6">
-            <form>
+            <!-- Demo form: there is no backend, so it never submits. The submit
+                 button starts disabled and only the script enables it, so
+                 nothing is sent without JavaScript. -->
+            <form data-demo-form>
+              <p class="text-muted small">
+                This form is a demo and doesn't send messages.
+              </p>
               <input
                 id="name"
                 name="name"
@@ -446,6 +452,7 @@
                 placeholder="Name"
                 type="text"
                 autocomplete="name"
+                required
               />
               <input
                 id="email"
@@ -454,6 +461,7 @@
                 placeholder="Email"
                 type="email"
                 autocomplete="email"
+                required
               />
               <input
                 id="subject"
@@ -471,12 +479,24 @@
                   placeholder="Project Details"
                   rows="5"
                   autocomplete="off"
+                  required
                 ></textarea>
               </div>
+              <button
+                type="submit"
+                class="btn btn-success mt-3"
+                data-demo-submit
+                disabled
+              >
+                Contact Me
+              </button>
+              <p
+                class="mb-0"
+                role="status"
+                data-demo-status
+                data-message="Thanks! This form is only a demo, so your message wasn't sent."
+              ></p>
             </form>
-            <button type="button" class="btn btn-success mt-3">
-              Contact Me
-            </button>
           </div>
         </div>
       </div>
@@ -517,6 +537,35 @@
         </div>
       </div>
     </footer>
+
+    <script>
+      // Demo contact form: the submit button starts disabled, so nothing can be
+      // sent without JavaScript. Enable it, let the browser validate (button or
+      // Enter), then show a note instead of sending. The status region is
+      // always rendered so screen readers announce the text.
+      document.querySelectorAll("form[data-demo-form]").forEach((form) => {
+        const status = form.querySelector("[data-demo-status]");
+        const clearStatus = () => {
+          if (!status) return;
+          status.textContent = "";
+          status.classList.remove("mt-3");
+        };
+        // An invalid retry hides the old note; "invalid" doesn't bubble.
+        form.addEventListener("invalid", clearStatus, true);
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          clearStatus();
+          if (!status) return;
+          // Set on the next frame so a repeat message is announced again.
+          requestAnimationFrame(() => {
+            status.textContent = status.dataset.message;
+            status.classList.add("mt-3");
+          });
+        });
+        const submit = form.querySelector("[data-demo-submit]");
+        if (submit) submit.disabled = false;
+      });
+    </script>
   </body>
 
   <script>
