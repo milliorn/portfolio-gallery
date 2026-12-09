@@ -1,10 +1,11 @@
 import type { JSX } from "react";
 import Link from "next/link";
 import ContactButton from "./ContactButton";
-import { socialButtonClass, socialLinks } from "../shared/socialLinks";
-
-const buttonClass =
-  "rounded-full shadow-lg shadow-gray-400 p-6 cursor-pointer hover:scale-110 ease-in duration-300";
+import {
+  largeSocialButtonClass,
+  socialButtonClass,
+  socialLinks,
+} from "../shared/socialLinks";
 
 // container to hold contact buttons
 export default function ContactButtonsContainer(): JSX.Element {
@@ -19,7 +20,7 @@ export default function ContactButtonsContainer(): JSX.Element {
           key={link.id}
         >
           <ContactButton
-            className={socialButtonClass(buttonClass, link)}
+            className={socialButtonClass(largeSocialButtonClass, link)}
             button={link.icon}
           />
         </Link>

@@ -1,9 +1,10 @@
 import type { JSX } from "react";
 import Link from "next/link";
-import { socialButtonClass, socialLinks } from "../shared/socialLinks";
-
-const buttonClass =
-  "rounded-full shadow-lg shadow-gray-400 p-6 cursor-pointer hover:scale-110 ease-in duration-300";
+import {
+  largeSocialButtonClass,
+  socialButtonClass,
+  socialLinks,
+} from "../shared/socialLinks";
 
 // hero links component that creates buttons in hero
 export default function HeroLinks(): JSX.Element {
@@ -17,7 +18,7 @@ export default function HeroLinks(): JSX.Element {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <div className={socialButtonClass(buttonClass, link)}>
+          <div className={socialButtonClass(largeSocialButtonClass, link)}>
             {link.icon}
           </div>
         </Link>
