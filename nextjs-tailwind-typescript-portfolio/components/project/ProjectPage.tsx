@@ -41,6 +41,7 @@ export default function ProjectPage(props: ProjectPageProps): JSX.Element {
       <div className="max-w-7xl mx-auto p-2 grid md:grid-cols-5 gap-8 py-8">
         <div className="col-span-4">
           <ProjectTextHeading />
+          {/* children must be inline content (text, links, spans): they render inside a <p> */}
           <p>{children}</p>
           <ProjectButtonCode url={codeUrl} />
           <ProjectButtonDemo url={demoUrl} />
