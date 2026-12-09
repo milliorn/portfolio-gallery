@@ -4,7 +4,8 @@
 version: 2
 updates:
   # Maintain dependencies for GitHub Actions. Major updates are allowed here
-  # (and auto-approved by automerge.yml); npm entries below ignore them.
+  # and auto-approved by automerge.yml, except fetch-metadata and labeler,
+  # which it holds for manual review. npm entries below ignore majors.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
