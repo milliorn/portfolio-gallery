@@ -54,10 +54,12 @@ src/
 │   ├── philosophies.md
 │   ├── robots.txt.ts  # Generated robots.txt
 │   ├── tech.md
-│   ├── types.ts
 │   └── work.md
 ├── styles/            # Page-scoped CSS files
-└── config.ts          # Site-wide URLs and owner metadata
+├── config.ts          # Site-wide URLs and owner metadata
+├── env.d.ts           # Type references for Astro and the PWA plugin
+├── pwa.ts             # Registers the service worker
+└── types.ts           # Shared types (blog front matter)
 ```
 
 ---

@@ -1,5 +1,5 @@
 import type { MarkdownLayoutProps } from "astro";
-import type { BlogFrontMatter } from "../pages/types";
+import type { BlogFrontMatter } from "../types";
 
 export type MainProps = {
   title: string;
