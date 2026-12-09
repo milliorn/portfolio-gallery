@@ -1,5 +1,5 @@
 export type BlogFrontMatter = {
-  // Optional: none of the Blog-layout pages set a date yet.
+  // Optional and unused: no Blog-layout page sets it and Blog.astro doesn't render it.
   date?: string | number | Date;
   poster: string;
   subtitle: string;
