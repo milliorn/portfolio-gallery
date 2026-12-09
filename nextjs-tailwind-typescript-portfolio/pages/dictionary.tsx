@@ -34,6 +34,7 @@ function DictionaryTextBody(): JSX.Element {
         <Link
           href="https://dictionaryapi.dev/"
           target="_blank"
+          rel="noopener noreferrer"
           className="text-blue-500 cursor-pointer"
         >
           Free Dictionary API{" "}
