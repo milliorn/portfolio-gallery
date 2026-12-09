@@ -426,11 +426,11 @@
           </div>
 
           <div class="col-lg-6">
-            <!-- Demo form: there is no backend, so submissions are not sent -->
+            <!-- Demo form: there is no backend, so it never submits. The button
+                 is type="button" so nothing is sent even without JavaScript. -->
             <form data-demo-form>
               <p class="text-muted small">
-                This form is a demo and doesn't send messages. Please reach me
-                through the social links below.
+                This form is a demo and doesn't send messages.
               </p>
               <input
                 id="name"
@@ -469,13 +469,15 @@
                   required
                 ></textarea>
               </div>
-              <button type="submit" class="btn btn-success mt-3">
+              <button type="button" class="btn btn-success mt-3" data-demo-submit>
                 Contact Me
               </button>
-              <p class="mt-3 mb-0 d-none" role="status" data-demo-status>
-                Thanks! This form is only a demo, so your message wasn't sent.
-                Please reach me through the social links below.
-              </p>
+              <p
+                class="mb-0"
+                role="status"
+                data-demo-status
+                data-message="Thanks! This form is only a demo, so your message wasn't sent."
+              ></p>
             </form>
           </div>
         </div>
@@ -517,6 +519,21 @@
         </div>
       </div>
     </footer>
+
+    <script>
+      // Demo contact form: validate, then show a note instead of sending. The
+      // status region is always rendered so screen readers announce the text.
+      document.querySelectorAll("form[data-demo-form]").forEach((form) => {
+        const status = form.querySelector("[data-demo-status]");
+        form
+          .querySelector("[data-demo-submit]")
+          ?.addEventListener("click", () => {
+            if (!form.reportValidity() || !status) return;
+            status.textContent = status.dataset.message;
+            status.classList.add("mt-3");
+          });
+      });
+    </script>
   </body>
 
   <script>
@@ -531,13 +548,5 @@
         header.classList.remove("navbarDark");
       }
     };
-
-    // Demo contact form: keep validation, but show a note instead of sending
-    document.querySelectorAll("form[data-demo-form]").forEach((form) => {
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        form.querySelector("[data-demo-status]").classList.remove("d-none");
-      });
-    });
   </script>
 </html>

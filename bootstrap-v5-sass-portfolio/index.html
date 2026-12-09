@@ -636,7 +636,8 @@
           <div class="col-12 col-lg-6 bg-white shadow p-3">
             <div class="form w-100 pb-2">
               <h4 class="display-3--title mb-5">start your project</h4>
-              <!-- Demo form: there is no backend, so submissions are not sent -->
+              <!-- Demo form: there is no backend, so it never submits. The button
+                   is type="button" so nothing is sent even without JavaScript. -->
               <form class="row" data-demo-form>
                 <p class="col-12 text-muted small">This form is a demo and doesn't send messages. Please reach me through the social links below.</p>
                 <div class="col-lg-6 col-md mb-3">
@@ -653,12 +654,12 @@
                     class="shadow form-control form-control-lg" required></textarea>
                 </div>
                 <div class="text-center d-grid mt-1">
-                  <button type="submit" class="btn btn-primary rounded-pill pt-3 pb-3">
+                  <button type="button" class="btn btn-primary rounded-pill pt-3 pb-3" data-demo-submit>
                     submit
                     <i class="fas fa-paper-plane"></i>
                   </button>
                 </div>
-                <p class="col-12 mt-3 mb-0 text-dark d-none" role="status" data-demo-status>Thanks! This form is only a demo, so your message wasn't sent. Please reach me through the social links below.</p>
+                <p class="col-12 mb-0 text-dark" role="status" data-demo-status data-message="Thanks! This form is only a demo, so your message wasn't sent. Please reach me through the social links below."></p>
               </form>
             </div>
           </div>
@@ -811,12 +812,18 @@
         'width': 900,
         'autoPlayVideos': 'true',
       });
+    </script>
 
-      // Demo contact form: keep validation, but show a note instead of sending
+    <!-- Separate script so the demo form still works if the lightbox fails -->
+    <script>
+      // Demo contact form: validate, then show a note instead of sending. The
+      // status region is always rendered so screen readers announce the text.
       document.querySelectorAll('form[data-demo-form]').forEach((form) => {
-        form.addEventListener('submit', (event) => {
-          event.preventDefault();
-          form.querySelector('[data-demo-status]').classList.remove('d-none');
+        const status = form.querySelector('[data-demo-status]');
+        form.querySelector('[data-demo-submit]')?.addEventListener('click', () => {
+          if (!form.reportValidity() || !status) return;
+          status.textContent = status.dataset.message;
+          status.classList.add('mt-3');
         });
       });
     </script>
