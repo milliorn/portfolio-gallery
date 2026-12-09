@@ -11,6 +11,8 @@ jobs:
   merge-gatekeeper:
     runs-on: ubuntu-latest
     permissions:
+      # v2.1.0 reads each job's workflow to check same-name jobs separately.
+      actions: read
       checks: read
       statuses: read
     steps:
