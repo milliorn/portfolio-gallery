@@ -11,10 +11,12 @@ jobs:
   merge-gatekeeper:
     runs-on: ubuntu-latest
     permissions:
+      # Lets the gatekeeper tell apart same-name jobs in different workflows.
+      actions: read
       checks: read
       statuses: read
     steps:
       - name: Run Merge Gatekeeper
-        uses: upsidr/merge-gatekeeper@v1
+        uses: upsidr/merge-gatekeeper@b4c7f4e9c642b0f8430923df38afdcb6f34a90f4 # v2.1.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
