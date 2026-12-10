@@ -25,8 +25,8 @@ export default function Weather(): JSX.Element {
       codeUrl="https://github.com/milliorn/Current-Weather"
       demoUrl="https://milliorn.github.io/Current-Weather/"
     >
-      This is my favorite and most personally useful app. I created it to
-      address some features I find lacking in other apps. I can now check the
+      This is one of my favorite and most personally useful apps. I created it
+      to address some features I find lacking in other apps. I can now check the
       weather reported from thousands of cities worldwide using the{" "}
       <Link
         href="https://openweathermap.org/"
