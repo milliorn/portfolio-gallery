@@ -28,7 +28,7 @@ export default function ProjectItem(props: {
   return (
     <div className="relative flex items-center justify-center h-auto w-full shadow-xl shadow-gray-400 rounded-xl group hover:bg-gradient-to-r from-indigo-600 to-blue-400">
       <Image
-        alt="/"
+        alt={`${title} screenshot`}
         className="rounded-xl group-hover:opacity-10"
         src={backgroundImg}
       />
