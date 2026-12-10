@@ -51,9 +51,9 @@ export default function Weather(): JSX.Element {
       </Link>
       .{" "}
       <span>
-        React Accordion and Pagination are used, so you simply search for a
-        city, select a result, and the response creates a weather forecast with
-        collapse/expand elements for the daily forecast.
+        You simply search for a city and select a result, and the app builds a
+        forecast, using React Accordion and Pagination to show each day as a
+        collapsible section.
       </span>
     </ProjectPage>
   );

@@ -29,7 +29,7 @@ export default function MovieDatabase(): JSX.Element {
       This was my first venture into TypeScript, React Router, Styled
       Components, and PropTypes. I learned a lot on this project at a time when
       React was beginning to move away from class components toward function
-      components and props, as seen{" "}
+      components and hooks, as seen{" "}
       <Link
         href="https://reactjs.org/docs/components-and-props.html"
         target="_blank"
