@@ -26,21 +26,22 @@ export default function MovieDatabase(): JSX.Element {
       codeUrl="https://github.com/milliorn/Movie-Database"
       demoUrl="https://reactjs-movie-database.netlify.app/"
     >
-      My first venture into TypeScript, React Router, Styled Components, and
-      Prop Types. I learned numerous things on this project during a time when
-      React was beginning to migrate away from FunctionComponent and Classes
-      into Components and Props as seen{" "}
+      This was my first venture into TypeScript, React Router, Styled
+      Components, and PropTypes. I learned a lot on this project at a time when
+      React was beginning to move away from class components toward function
+      components and props, as seen{" "}
       <Link
         href="https://reactjs.org/docs/components-and-props.html"
         target="_blank"
         rel="noopener noreferrer"
         className="text-blue-500 cursor-pointer"
       >
-        here.{" "}
+        here
       </Link>
+      .{" "}
       <span>
-        Custom hooks are used here along with useEffect, including use of
-        State. This site is made possible with{" "}
+        Custom hooks are used here, along with useEffect and useState. This site
+        is made possible by{" "}
       </span>
       <Link
         href="https://www.themoviedb.org/"
@@ -48,8 +49,9 @@ export default function MovieDatabase(): JSX.Element {
         rel="noopener noreferrer"
         className="text-blue-500 cursor-pointer"
       >
-        The Movie Database API.{" "}
+        The Movie Database API
       </Link>
+      .
     </ProjectPage>
   );
 }

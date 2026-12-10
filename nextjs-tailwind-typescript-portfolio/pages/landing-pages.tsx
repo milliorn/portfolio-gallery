@@ -24,9 +24,9 @@ export default function LandingPage(): JSX.Element {
       codeUrl="https://github.com/milliorn?tab=repositories&q=landing&type=&language=&sort="
       demoUrl="https://milliorn.github.io/travel-agency/"
     >
-      I built many mock landing pages with various technologies. Objective was
-      to learn front end technologies and frameworks. SpaceX landing page was
-      made with{" "}
+      I built many mock landing pages with various technologies. The objective
+      was to learn front-end technologies and frameworks. The SpaceX landing
+      page was made with{" "}
       <Link
         href="https://milliorn.github.io/SpaceX-Website/"
         target="_blank"

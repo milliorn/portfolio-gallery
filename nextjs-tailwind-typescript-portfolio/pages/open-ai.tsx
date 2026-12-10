@@ -19,8 +19,8 @@ export default function OpenAi(): JSX.Element {
     >
       I have been wanting to learn more about NodeJs, along with ExpressJs. I
       used them to create my first web service hosted on Render. This site will
-      generate images from user input using OpenAI API. Backend was scaffolded
-      using ExpressJs.
+      generate images from user input using the OpenAI API. The backend was
+      scaffolded using ExpressJs.
     </ProjectPage>
   );
 }

@@ -27,16 +27,16 @@ export default function Dictionary(): JSX.Element {
       demoUrl="https://react-material-ui-dictionary.netlify.app/"
     >
       I experimented with a few frontend CSS frameworks. This is the result of
-      one of those occasions using Material-UI. Using this framework I built
-      my first project with a Light-Dark mode toggle.{" "}
+      one of those experiments, using Material-UI. Using this framework, I built
+      my first project with a light/dark mode toggle. The{" "}
       <Link
         href="https://dictionaryapi.dev/"
         target="_blank"
         rel="noopener noreferrer"
         className="text-blue-500 cursor-pointer"
       >
-        Free Dictionary API{" "}
-      </Link>
+        Free Dictionary API
+      </Link>{" "}
       <span>was used here to get results in 12 languages.</span>
     </ProjectPage>
   );
