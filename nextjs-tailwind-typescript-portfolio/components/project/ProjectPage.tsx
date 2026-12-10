@@ -30,7 +30,8 @@ export default function ProjectPage(props: ProjectPageProps): JSX.Element {
       <div className="w-screen h-[50vh] relative">
         <ProjectHeroOverlay />
         <Image
-          alt="/"
+          // decorative: dimmed by the overlay, and the title is right next to it
+          alt=""
           className="absolute z-10 object-cover"
           fill
           src={image}

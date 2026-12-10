@@ -7,7 +7,7 @@ import NavLogo from "../../public/assets/navbarLogo.png";
 export default function NavbarLogoGlobal(): JSX.Element {
   return (
     <Link href="/">
-      <Image src={NavLogo} alt="/" className="cursor-pointer w-20" />
+      <Image src={NavLogo} alt="Home" className="cursor-pointer w-20" />
     </Link>
   );
 }
