@@ -7,7 +7,7 @@ import ProjectButtonCode from "./ProjectButtonCode";
 import ProjectButtonDemo from "./ProjectButtonDemo";
 import ProjectHeroOverlay from "./ProjectHeroOverlay";
 import ProjectHeroText from "./ProjectHeroText";
-import ProjectTextHeading from "./ProjectTextBody";
+import ProjectTextHeading from "./ProjectTextHeading";
 
 type ProjectPageProps = {
   image: StaticImageData;
