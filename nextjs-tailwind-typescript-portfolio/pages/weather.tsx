@@ -25,20 +25,21 @@ export default function Weather(): JSX.Element {
       codeUrl="https://github.com/milliorn/Current-Weather"
       demoUrl="https://milliorn.github.io/Current-Weather/"
     >
-      My favorite and personally most useful app, I created this app to
-      address some features I find lacking in other apps. I can now check the
-      weather reported from thousands of cities worldwide using{" "}
+      This is one of my favorite and most personally useful apps. I created it
+      to address some features I find lacking in other apps. I can now check the
+      weather reported from thousands of cities worldwide using the{" "}
       <Link
         href="https://openweathermap.org/"
         target="_blank"
         rel="noopener noreferrer"
         className="text-blue-500 cursor-pointer"
       >
-        OpenWeather API.{" "}
+        OpenWeather API
       </Link>
+      .{" "}
       <span>
-        API is able to get precision results by using latitude/longitude in
-        the request, which is provided by the{" "}
+        The API gets precise results by using the latitude and longitude in the
+        request, which are provided by the{" "}
       </span>
       <Link
         href="https://rapidapi.com/wirefreethought/api/geodb-cities"
@@ -46,12 +47,13 @@ export default function Weather(): JSX.Element {
         rel="noopener noreferrer"
         className="text-blue-500 cursor-pointer"
       >
-        GeoDB Cities API.{" "}
+        GeoDB Cities API
       </Link>
+      .{" "}
       <span>
-        React Accordion and Pagination is used so you simply search for the
-        city, select return results, and the response will create a weather
-        forecast with collapse/expand elements for the daily forecast.
+        You simply search for a city and select a result, and the app builds a
+        forecast with collapse/expand sections for each day. It uses React
+        Accordion and Pagination.
       </span>
     </ProjectPage>
   );
