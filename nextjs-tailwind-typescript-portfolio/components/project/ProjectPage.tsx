@@ -34,6 +34,7 @@ export default function ProjectPage(props: ProjectPageProps): JSX.Element {
           alt=""
           className="absolute z-10 object-cover"
           fill
+          preload
           src={image}
         />
         <ProjectHeroText title={title} subtitle={subtitle} />
