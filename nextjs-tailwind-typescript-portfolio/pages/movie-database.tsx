@@ -27,7 +27,7 @@ export default function MovieDatabase(): JSX.Element {
       demoUrl="https://reactjs-movie-database.netlify.app/"
     >
       This was my first venture into TypeScript, React Router, Styled
-      Components, and PropTypes. I learned a lot on this project at a time when
+      Components, and Prop Types. I learned a lot on this project at a time when
       React was beginning to move away from class components toward function
       components, as seen{" "}
       <Link
