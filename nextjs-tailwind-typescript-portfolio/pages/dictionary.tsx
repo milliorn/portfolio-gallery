@@ -37,7 +37,7 @@ export default function Dictionary(): JSX.Element {
       >
         Free Dictionary API{" "}
       </Link>
-      <span>was used here to get results in 12 langauges.</span>
+      <span>was used here to get results in 12 languages.</span>
     </ProjectPage>
   );
 }

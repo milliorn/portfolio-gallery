@@ -33,8 +33,9 @@ export default function LandingPage(): JSX.Element {
         rel="noopener noreferrer"
         className="text-blue-500 cursor-pointer"
       >
-        AstroJs{" "}
+        AstroJs
       </Link>
+      .{" "}
       <span>
         Newest framework I have begun to use is NextJs which is what I used to
         build this{" "}
@@ -45,7 +46,7 @@ export default function LandingPage(): JSX.Element {
         rel="noopener noreferrer"
         className="text-blue-500 cursor-pointer"
       >
-        portfoilio.
+        portfolio.
       </Link>
     </ProjectPage>
   );
