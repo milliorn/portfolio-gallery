@@ -17,9 +17,9 @@ export default function OpenAi(): JSX.Element {
       codeUrl="https://github.com/milliorn/image-generator"
       demoUrl="https://image-generator-pbvf.onrender.com/"
     >
-      I been wanting to learn more about NodeJs, along with ExpressJs. I used
-      them to create my first web service hosted on Render. This site will
-      generate images from user input using OpenAi API. Backend was scaffold
+      I have been wanting to learn more about NodeJs, along with ExpressJs. I
+      used them to create my first web service hosted on Render. This site will
+      generate images from user input using OpenAi API. Backend was scaffolded
       using ExpressJs.
     </ProjectPage>
   );
