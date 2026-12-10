@@ -37,8 +37,8 @@ export default function LandingPage(): JSX.Element {
       </Link>
       .{" "}
       <span>
-        Newest framework I have begun to use is NextJs which is what I used to
-        build this{" "}
+        The newest framework I have begun to use is NextJs, which is what I used
+        to build this{" "}
       </span>
       <Link
         href="https://github.com/milliorn/Portfolio"
@@ -46,8 +46,9 @@ export default function LandingPage(): JSX.Element {
         rel="noopener noreferrer"
         className="text-blue-500 cursor-pointer"
       >
-        portfolio.
+        portfolio
       </Link>
+      .
     </ProjectPage>
   );
 }
