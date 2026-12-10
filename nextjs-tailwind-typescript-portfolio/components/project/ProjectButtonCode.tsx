@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import Link from "next/link";
 
-// Code Button found in project pages
+// Code link styled as a button, found in project pages
 export default function ProjectButtonCode(props: { url: string }): JSX.Element {
   const { url } = props;
   return (
