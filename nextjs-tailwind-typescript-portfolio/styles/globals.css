@@ -31,8 +31,4 @@ html {
   li {
     @apply cursor-pointer;
   }
-
-  button {
-    @apply shadow-xl shadow-gray-400 rounded-xl uppercase bg-gradient-to-r from-[#4F46E5] to-[#60A5FA] text-white;
-  }
 }
