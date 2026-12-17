@@ -574,19 +574,18 @@
         if (submit) submit.disabled = false;
       });
     </script>
+    <script>
+      // add class navbarDark on navbar scroll
+      const header = document.querySelector(".navbar");
+  
+      window.onscroll = () => {
+        const top = window.scrollY;
+        if (top >= 40) {
+          header.classList.add("navbarDark");
+        } else {
+          header.classList.remove("navbarDark");
+        }
+      };
+    </script>
   </body>
-
-  <script>
-    // add class navbarDark on navbar scroll
-    const header = document.querySelector(".navbar");
-
-    window.onscroll = () => {
-      const top = window.scrollY;
-      if (top >= 40) {
-        header.classList.add("navbarDark");
-      } else {
-        header.classList.remove("navbarDark");
-      }
-    };
-  </script>
 </html>
